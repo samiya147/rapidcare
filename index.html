@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RapidCare | Saving Minutes. Saving Lives.</title>
+    <meta name="description"
+        content="RapidCare connects you to the nearest emergency ambulance and smart hospital routing in seconds.">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <!-- System Status Bar (Functional Highlights) -->
+    <div class="system-status-bar">
+        <div class="status-item"><i class="fa-brands fa-java" style="color: #f89820;"></i> Spring Boot API:
+            <strong>Online</strong>
+        </div>
+        <div class="status-item"><i class="fa-solid fa-network-wired" style="color: var(--normal-blue);"></i>
+            WebSockets: <strong>Connected</strong></div>
+        <div class="status-item"><i class="fa-solid fa-shield-halved" style="color: var(--success-green);"></i> Auth:
+            <strong>JWT Secured</strong>
+        </div>
+        <div class="status-item"><i class="fa-solid fa-database" style="color: #a855f7;"></i> DB: <strong>Live Sync
+                Active</strong></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="logo" onclick="navigateTo('landing')">
+            <i class="fa-solid fa-heart-pulse"></i>
+            RapidCare
+        </div>
+        <ul class="nav-links">
+            <li class="nav-link" onclick="navigateTo('landing')">Home</li>
+            <li class="nav-link" onclick="navigateTo('dashboard')">Patient</li>
+            <li class="nav-link" onclick="navigateTo('hospital-dashboard')">Hospital</li>
+            <li class="nav-link" onclick="navigateTo('driver')">Driver</li>
+            <li class="nav-link" onclick="navigateTo('admin')">Admin</li>
+            <button class="btn btn-primary" onclick="navigateTo('login')">Login / Register</button>
+        </ul>
+    </nav>
+
+    <div class="app-container">
+
+        <!-- 1 Landing Page -->
+        <section id="landing" class="screen active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <span class="tagline">Saving Minutes. Saving Lives.</span>
+                    <h1 class="hero-title">Emergency Response, When Every Second Counts.</h1>
+                    <p class="hero-subtitle">Get immediate access to critical care transport. Real-time tracking,
+                        AI-powered hospital matching, and fastest route optimization.</p>
+                    <button class="btn btn-emergency" onclick="navigateTo('ambulance-selection')">
+                        <i class="fa-solid fa-truck-medical"></i> Book Ambulance Now
+                    </button>
+                    <div style="margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+                        <i class="fa-solid fa-bolt" style="color: var(--warning-orange);"></i> Powered by Spring Boot &
+                        Real-Time WebSockets
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=800"
+                        alt="Medical Emergency Abstract" style="border-radius: var(--radius-lg);">
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="glass-panel feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-location-crosshairs"></i></div>
+                    <h3 class="feature-title">Real-Time Tracking</h3>
+                    <p class="feature-desc">Track your ambulance live via WebSocket streams from dispatch to arrival.
+                    </p>
+                </div>
+                <div class="glass-panel feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h3 class="feature-title">Smart AI Routing</h3>
+                    <p class="feature-desc">Our backend logic automatically selects the best hospital based on live
+                        data.</p>
+                </div>
+                <div class="glass-panel feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-bed-pulse"></i></div>
+                    <h3 class="feature-title">Live Hospital DB</h3>
+                    <p class="feature-desc">Continuous database sync ensures you know exactly when a bed is ready.</p>
+                </div>
+                <div class="glass-panel feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-cat"></i></div>
+                    <h3 class="feature-title">Role-Based Access</h3>
+                    <p class="feature-desc">JWT-secured dedicated portals for Patients, Drivers, Hospitals, and Admins.
+                    </p>
+                </div>
+            </div>
+
+            <footer
+                style="padding: 4rem 5%; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); margin-top: auto;">
+                <h2 style="margin-bottom: 1rem;">Emergency Helpline: <span
+                        style="color: var(--emergency-red);">112</span></h2>
+                <p style="color: var(--text-muted);">&copy; 2026 RapidCare Enterprise Solutions. All rights reserved.
+                </p>
+            </footer>
+        </section>
+
+        <!-- 2 Login / Register Page (Role-Based) -->
+        <section id="login" class="screen">
+            <div class="auth-wrapper" style="flex-direction: column; gap: 2rem;">
+                <div class="auth-header" style="margin-bottom: 0;">
+                    <h2 class="auth-title">Select Your Role</h2>
+                    <p style="color: var(--text-muted);">JWT-Secured Role-Based Authentication System</p>
+                </div>
+
+                <div class="role-grid">
+                    <div class="glass-panel role-card" onclick="showLoginForm('patient')">
+                        <i class="fa-solid fa-user-injured role-icon"></i>
+                        <h3>Patient / User</h3>
+                        <p>Book ambulance & track</p>
+                    </div>
+                    <div class="glass-panel role-card" onclick="showLoginForm('hospital')">
+                        <i class="fa-solid fa-hospital role-icon"></i>
+                        <h3>Hospital Staff</h3>
+                        <p>Manage beds & emergencies</p>
+                    </div>
+                    <div class="glass-panel role-card" onclick="showLoginForm('driver')">
+                        <i class="fa-solid fa-truck-medical role-icon"></i>
+                        <h3>Ambulance Driver</h3>
+                        <p>Accept rides & navigation</p>
+                    </div>
+                    <div class="glass-panel role-card" onclick="showLoginForm('admin')">
+                        <i class="fa-solid fa-user-shield role-icon"></i>
+                        <h3>System Admin</h3>
+                        <p>City-wide control panel</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel auth-card" id="login-form-container"
+                    style="display: none; transition: var(--transition);">
+                    <h3 style="text-align: center; margin-bottom: 1.5rem;" id="login-role-title">Login</h3>
+                    <form onsubmit="event.preventDefault(); loginToRole();">
+                        <div class="form-group">
+                            <label class="form-label">Email or ID</label>
+                            <input type="text" class="form-input" placeholder="Enter details" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-input" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary auth-btn"><i class="fa-solid fa-lock"></i> Generate
+                            JWT & Login</button>
+                    </form>
+                    <button class="btn btn-outline auth-emergency-btn"
+                        style="color: var(--emergency-red); border-color: rgba(239, 68, 68, 0.3);"
+                        onclick="navigateTo('ambulance-selection')">
+                        <i class="fa-solid fa-bolt"></i> Emergency Quick Access (Guest)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3 User Dashboard -->
+        <section id="dashboard" class="screen">
+            <!-- (Same as before) -->
+            <div class="dashboard-layout">
+                <div class="dash-main">
+                    <div class="welcome-header">
+                        <h2 style="font-size: 2rem;">Hello, Sarah 👋</h2>
+                        <div
+                            style="display: inline-block; padding: 2px 8px; background: rgba(16,185,129,0.2); color: var(--success-green); border-radius: 4px; font-size: 0.8rem; margin-top: 5px;">
+                            <i class="fa-solid fa-check"></i> JWT Verified - Role: PATIENT
+                        </div>
+                    </div>
+
+                    <div class="sos-container">
+                        <button class="sos-btn" onclick="navigateTo('ambulance-selection')">SOS</button>
+                        <p class="sos-text">Tap for immediate emergency response</p>
+                    </div>
+
+                    <div class="secondary-actions">
+                        <button class="btn btn-primary" onclick="simulateBooking('normal')">
+                            <i class="fa-solid fa-van-utility"></i> Book Normal Ambulance
+                        </button>
+                        <button class="btn btn-outline" onclick="navigateTo('hospital-selection')">
+                            <i class="fa-solid fa-hospital"></i> Check Hospitals
+                        </button>
+                    </div>
+
+                    <div class="map-preview glass-panel">
+                        <div class="map-overlay">
+                            <div class="location-badge">
+                                <i class="fa-solid fa-location-dot" style="color: var(--normal-blue);"></i>
+                                Current Location: 124 Downtown Ave
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-sidebar">
+                    <div class="glass-panel notifications-panel">
+                        <h3 class="panel-title">Live Alerts <i class="fa-solid fa-tower-broadcast"
+                                style="color: var(--warning-orange);"></i></h3>
+                        <div class="booking-item">
+                            <div class="booking-icon"
+                                style="color: var(--success-green); background: rgba(16, 185, 129, 0.1);">
+                                <i class="fa-solid fa-bell"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 0.9rem;">City General Updated</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">2 ICU Beds just became available
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel recent-bookings">
+                        <h3 class="panel-title">Recent Activity</h3>
+                        <div class="booking-item">
+                            <div class="booking-icon" style="color: var(--normal-blue);">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+                            <div style="flex: 1;">
+                                <h4 style="font-size: 0.9rem;">Normal Transport</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Oct 12, 2025 • Completed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 Ambulance Type Selection -->
+        <section id="ambulance-selection" class="screen">
+            <div class="selection-container">
+                <h2 class="selection-title">Select Ambulance Type</h2>
+                <div class="cards-grid">
+                    <!-- Emergency -->
+                    <div class="glass-panel type-card emergency" style="position: relative;"
+                        onclick="simulateBooking('emergency')">
+                        <div class="best-choice-badge"
+                            style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--emergency-red); color: white; padding: 0.3rem 1rem; border-radius: var(--radius-full); font-size: 0.8rem; font-weight: 700; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4); z-index: 10; display: flex; align-items: center; gap: 0.4rem; animation: pulse-red 2s infinite;">
+                            <i class="fa-solid fa-star"></i> AI Recommended (Best for SOS)
+                        </div>
+                        <i class="fa-solid fa-truck-medical card-icon" style="margin-top: 1rem;"></i>
+                        <h3 class="card-title">Emergency Ambulance</h3>
+                        <ul class="card-features">
+                            <li><i class="fa-solid fa-bolt"></i> Immediate Dispatch via WS</li>
+                            <li><i class="fa-solid fa-heart-pulse"></i> ICU Equipped</li>
+                            <li><i class="fa-solid fa-traffic-light"></i> Smart Route Priority</li>
+                        </ul>
+                        <button class="btn btn-emergency" style="width: 100%;">Select Emergency</button>
+                    </div>
+
+                    <!-- Normal -->
+                    <div class="glass-panel type-card normal" onclick="simulateBooking('normal')">
+                        <i class="fa-solid fa-van-utility card-icon"></i>
+                        <h3 class="card-title">Normal Ambulance</h3>
+                        <ul class="card-features">
+                            <li><i class="fa-solid fa-clock"></i> Scheduled Dispatch</li>
+                            <li><i class="fa-solid fa-kit-medical"></i> Basic Life Support (BLS)</li>
+                            <li><i class="fa-solid fa-building"></i> Inter-hospital transfer</li>
+                        </ul>
+                        <button class="btn btn-primary" style="width: 100%; padding: 1rem;">Select Normal</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5 Emergency Processing / Tracking -->
+        <section id="tracking" class="screen">
+            <div class="tracking-layout">
+                <div class="tracking-sidebar">
+                    <div>
+                        <div class="status-badge" id="tracking-status">
+                            <i class="fa-solid fa-spinner fa-spin"></i> Emitting Event to API...
+                        </div>
+                    </div>
+
+                    <div class="eta-box glass-panel">
+                        <div class="eta-time" id="eta-timer">04:30</div>
+                        <div class="eta-label">Estimated Arrival</div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="eta-progress" style="width: 10%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="driver-card">
+                        <div class="driver-avatar"></div>
+                        <div class="driver-info">
+                            <h4>Michael Lawson</h4>
+                            <p>Vehicle: MH-12-EM-9999</p>
+                            <div style="color: var(--warning-orange); font-size: 0.8rem;"><i
+                                    class="fa-solid fa-star"></i> WebSocket Comms Active</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: auto;">
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 10px;"
+                            onclick="navigateTo('hospital-selection')">
+                            <i class="fa-solid fa-network-wired"></i> Fetch AI Hospital Options
+                        </button>
+                    </div>
+                </div>
+
+                <div class="live-map-area">
+                    <div class="map-route"></div>
+                    <div class="map-marker" id="ambulance-marker">
+                        <i class="fa-solid fa-truck-medical"></i>
+                    </div>
+                    <div class="tech-overlay">Live WebSocket Tracking Active</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6 Smart Hospital Selection -->
+        <section id="hospital-selection" class="screen">
+            <div class="hospital-layout">
+                <div class="hospital-header">
+                    <h2>Selecting Best Hospital For You</h2>
+                    <p>Live Spring Boot REST data fetched representing true hospital bed capacities.</p>
+                </div>
+
+                <div class="hospital-grid">
+                    <!-- Recommended Hospital -->
+                    <div class="glass-panel hospital-card"
+                        style="border: 1px solid var(--normal-blue); box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);">
+                        <div class="ai-badge"><i class="fa-solid fa-robot"></i> Smart Routing Top Pick</div>
+                        <div>
+                            <h3 class="hospital-name">City General Medical Center</h3>
+                            <span class="hospital-dist"><i class="fa-solid fa-location-arrow"></i> 2.4 km away • 6 min
+                                ETA</span>
+                        </div>
+
+                        <div class="resource-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">ICU Beds (Live DB)</span>
+                                <span class="stat-value">
+                                    <div class="status-dot green"></div> 4 Available
+                                </span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 0.5rem; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--success-green); font-weight: 600; font-size: 0.9rem;">Best match
+                                for critical care</span>
+                            <button class="btn btn-primary" onclick="proceedToRouting()">POST Alert</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7 Ambulance Driver Interface -->
+        <section id="driver" class="screen">
+            <div class="driver-interface">
+                <div class="driver-top-bar">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div class="driver-avatar" style="width: 40px; height: 40px;"></div>
+                        <div>
+                            <div style="font-weight: 600;">Driver Unit 402 <span
+                                    style="font-size:0.7rem; background:rgba(255,255,255,0.1); padding:2px 5px; border-radius:3px;">ROLE_DRIVER</span>
+                            </div>
+                            <div style="font-size: 0.8rem; color: var(--success-green);"><i
+                                    class="fa-solid fa-wifi"></i> WS Link Stable</div>
+                        </div>
+                    </div>
+
+                    <div class="status-toggle">
+                        <span style="font-size: 0.9rem; font-weight: 500;">Toggle Availability</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="live-map-area" style="flex: 1; height: auto;">
+
+                    <!-- Incoming Alert Modal -->
+                    <div class="incoming-alert" id="driver-alert" style="display: none;">
+                        <div class="alert-title">🚨 CRITICAL SOS RECIEVED 🚨</div>
+                        <p>Real-time ping from Patient ID #4928</p>
+                        <div class="alert-dist">1.2 km Away</div>
+                        <p style="font-size: 0.9rem;">Routing Logic confirms fastest path.</p>
+
+                        <div class="alert-actions">
+                            <button class="btn btn-outline" style="border-color: rgba(255,255,255,0.4);"
+                                onclick="hideAlert()">Reject</button>
+                            <button class="btn"
+                                style="background: white; color: var(--emergency-red); font-weight: 800;"
+                                onclick="acceptEmergency()">ACCEPT & ROUTE</button>
+                        </div>
+                    </div>
+
+                    <div class="traffic-priority">
+                        <div class="traffic-icon"><i class="fa-solid fa-traffic-light"></i></div>
+                        <div>
+                            <div style="font-weight: 700; color: var(--success-green);">Signals Pre-empted</div>
+                            <div style="font-size: 0.8rem;">API integrated with Smart City Grid</div>
+                        </div>
+                    </div>
+
+                    <div class="map-marker"
+                        style="background: var(--normal-blue); box-shadow: 0 0 20px var(--normal-blue);">
+                        <i class="fa-solid fa-truck-medical"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8 Hospital Dashboard [NEW] -->
+        <section id="hospital-dashboard" class="screen">
+            <div class="admin-layout">
+                <div class="admin-sidebar" style="border-right: 1px solid var(--normal-blue);">
+                    <h3 style="margin-bottom: 5px; color: var(--normal-blue);">City General Hospital</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 2rem; color: var(--text-muted);"><i
+                            class="fa-solid fa-shield-halved"></i> JWT ROLE_HOSPITAL</p>
+                    <div class="admin-nav">
+                        <div class="admin-nav-item active"><i class="fa-solid fa-truck-medical"></i> Incoming
+                            Emergencies</div>
+                        <div class="admin-nav-item"><i class="fa-solid fa-bed"></i> Resource Management</div>
+                        <div class="admin-nav-item"><i class="fa-solid fa-laptop-medical"></i> Patient History Viewer
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-content">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 2rem;">
+                        <h2>Hospital Command Center</h2>
+                        <div class="status-badge" style="background:rgba(16,185,129,0.1); color:var(--success-green);">
+                            <i class="fa-solid fa-rotate"></i> Live DB Sync Active
+                        </div>
+                    </div>
+
+                    <div class="dashboard-layout" style="padding:0; grid-template-columns: 2fr 1fr;">
+                        <!-- Left Col: Incoming -->
+                        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+
+                            <!-- Incoming Alert Card -->
+                            <div class="glass-panel"
+                                style="border: 2px solid var(--emergency-red); padding: 1.5rem; position: relative; overflow: hidden;">
+                                <div
+                                    style="position:absolute; top:0; left:0; right:0; height:4px; background:var(--emergency-red); animation: progress 30s linear;">
+                                </div>
+                                <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                                    <div>
+                                        <div
+                                            style="color:var(--emergency-red); font-weight:bold; margin-bottom:0.5rem; animation: pulse-op 1s infinite;">
+                                            🚨 INCOMING ETA: 6 MINS</div>
+                                        <h3 style="font-size: 1.5rem; margin-bottom: 0.25rem;">Patient: Sarah Jenkins
+                                            (Age 42)</h3>
+                                        <p style="color: var(--text-muted); margin-bottom: 1rem;"><i
+                                                class="fa-solid fa-notes-medical"></i> Suspected Cardiac Issue • Unit
+                                            402 En Route</p>
+                                    </div>
+                                    <div class="tech-overlay" style="position:static; margin:0;">WebSocket Ping</div>
+                                </div>
+
+                                <div
+                                    style="background:rgba(0,0,0,0.2); padding:1rem; border-radius:var(--radius-md); margin-bottom:1rem;">
+                                    <strong>Medical History snippet:</strong>
+                                    <p style="font-size:0.9rem; color:var(--text-muted);">Hypertension, No known
+                                        allergies. Previous visits: 2.</p>
+                                </div>
+
+                                <div style="display:flex; gap:1rem;">
+                                    <button class="btn btn-outline" style="flex:1;"
+                                        onclick="alert('Case Rejected. System will re-route ambulance to next best functional hospital via API.')">Reject
+                                        Case</button>
+                                    <button class="btn" style="flex:2; background:var(--success-green); color:white;"
+                                        onclick="document.getElementById('case-status').style.display='block'; this.parentNode.style.display='none';">Accept
+                                        Case & Prepare ICU</button>
+                                </div>
+                                <div id="case-status"
+                                    style="display:none; color:var(--success-green); padding:1rem; text-align:center; font-weight:bold;">
+                                    <i class="fa-solid fa-check-circle"></i> Case Accepted. DB Updated.
+                                </div>
+                            </div>
+
+                            <h3 style="margin-top:1rem;">Patient Log</h3>
+                            <div class="table-container glass-panel">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Time</th>
+                                            <th>Patient</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>10:42 AM</td>
+                                            <td>John Doe</td>
+                                            <td><span class="status-dot green"></span> Stabilized</td>
+                                            <td>View</td>
+                                        </tr>
+                                        <tr>
+                                            <td>09:15 AM</td>
+                                            <td>Anonymous</td>
+                                            <td><span class="status-dot warning"></span> Surgery</td>
+                                            <td>View</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Right Col: Resources -->
+                        <div class="glass-panel" style="padding:1.5rem;">
+                            <h3 style="margin-bottom: 1.5rem;">Live Resource Availability</h3>
+                            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem;">REST API POST
+                                endpoints triggered on change</p>
+
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                                    <strong>ICU Beds</strong>
+                                    <span style="color:var(--success-green);">4/12 Available</span>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar" style="width: 66%; background:var(--warning-orange);">
+                                    </div>
+                                </div>
+                                <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+                                    <button class="btn btn-outline" style="flex:1; padding:0.2rem;"
+                                        onclick="alert('API Call: PUT /hospital/icu/decrement')">-1</button>
+                                    <button class="btn btn-outline" style="flex:1; padding:0.2rem;"
+                                        onclick="alert('API Call: PUT /hospital/icu/increment')">+1</button>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                                    <strong>Normal Beds</strong>
+                                    <span>24/50 Available</span>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar" style="width: 52%;"></div>
+                                </div>
+                            </div>
+
+                            <div
+                                style="display:flex; align-items:center; justify-content:space-between; padding:1rem 0; border-top:1px solid rgba(255,255,255,0.1);">
+                                <span>Emergency Room Open</span>
+                                <label class="switch"><input type="checkbox" checked><span
+                                        class="slider"></span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9 Admin / Control Panel -->
+        <section id="admin" class="screen">
+            <div class="admin-layout">
+                <div class="admin-sidebar" style="border-right: 1px solid #a855f7;">
+                    <h3 style="margin-bottom: 5px; color: #a855f7;">City Control Center</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 2rem; color: var(--text-muted);"><i
+                            class="fa-solid fa-shield-halved"></i> JWT ROLE_ADMIN</p>
+                    <div class="admin-nav">
+                        <div class="admin-nav-item active"><i class="fa-solid fa-chart-pie"></i> Map Overview</div>
+                        <div class="admin-nav-item"><i class="fa-solid fa-hospital-user"></i> Hospital Load Monitor
+                        </div>
+                        <div class="admin-nav-item"><i class="fa-solid fa-users-gear"></i> Manage Drivers</div>
+                        <div class="admin-nav-item"><i class="fa-solid fa-server"></i> System Analytics</div>
+                    </div>
+                </div>
+
+                <div class="admin-content">
+                    <h2 style="margin-bottom: 2rem;">System Analytics Overview</h2>
+
+                    <div class="stats-grid">
+                        <div class="glass-panel stat-card" style="border-top: 3px solid var(--emergency-red);">
+                            <div class="stat-card-title">Live Emergencies</div>
+                            <div class="stat-card-value" style="color: var(--emergency-red);">12</div>
+                        </div>
+                        <div class="stat-card glass-panel" style="border-top: 3px solid var(--success-green);">
+                            <div class="stat-card-title">Active Drivers (WS)</div>
+                            <div class="stat-card-value" style="color: var(--success-green);">43</div>
+                        </div>
+                        <div class="stat-card glass-panel" style="border-top: 3px solid var(--normal-blue);">
+                            <div class="stat-card-title">API Latency</div>
+                            <div class="stat-card-value">24ms</div>
+                        </div>
+                        <div class="stat-card glass-panel" style="border-top: 3px solid var(--warning-orange);">
+                            <div class="stat-card-title">City ICU Cap</div>
+                            <div class="stat-card-value" style="color: var(--warning-orange);">82% full</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-layout" style="padding:0;">
+                        <div class="glass-panel" style="padding: 1.5rem; flex:1;">
+                            <h3 style="margin-bottom: 1rem;">Live Routing Fleet Monitor</h3>
+                            <div class="live-map-area" style="height:300px; border-radius:var(--radius-lg);">
+                                <div class="map-marker"
+                                    style="top:30%; left:20%; transform:scale(0.5); background:var(--normal-blue);">
+                                </div>
+                                <div class="map-marker"
+                                    style="top:50%; left:50%; transform:scale(0.5); background:var(--emergency-red);">
+                                </div>
+                                <div class="map-marker"
+                                    style="top:70%; left:80%; transform:scale(0.5); background:var(--normal-blue);">
+                                </div>
+                                <div class="tech-overlay">Monitoring via Active WebSockets</div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel" style="padding: 1.5rem; grid-column:span 1;">
+                            <h3 style="margin-bottom: 1rem;">Override Controls</h3>
+                            <div
+                                style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.05);">
+                                <div>
+                                    <div style="font-weight:bold;">Force Toggle All Ambulances Online</div>
+                                    <div style="font-size:0.8rem; color:var(--text-muted);">POST /admin/fleet/status
+                                        overrides individual driver configs.</div>
+                                </div>
+                                <label class="switch"><input type="checkbox" checked><span
+                                        class="slider"></span></label>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <div>
+                                    <div style="font-weight:bold;">Suspend Hospital Admissions</div>
+                                    <div style="font-size:0.8rem; color:var(--text-muted);">Triggers re-routing
+                                        algorithm instantly.</div>
+                                </div>
+                                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>  
